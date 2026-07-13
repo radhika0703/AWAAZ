@@ -1,3 +1,4 @@
+from backend.app.services.speech_service import transcribe_audio
 from fastapi import APIRouter, UploadFile, File
 import os
 import shutil
@@ -16,7 +17,11 @@ async def upload_audio(file: UploadFile = File(...)):
     with open(file_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
+    result = transcribe_audio(file_path)
+
     return {
         "message": "Audio uploaded successfully",
-        "filename": file.filename
+        "filename": file.filename,
+        "transcription": result["text"],
+        "language": result["language"]
     }
