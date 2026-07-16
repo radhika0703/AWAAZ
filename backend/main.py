@@ -2,7 +2,7 @@ from fastapi import FastAPI
 
 from backend.app.api.v1.routes.health import router as health_router
 from backend.app.api.v1.routes.audio import router as audio_router
-from backend.app.core.config import settings
+from backend.app.config.config import settings
 from backend.app.api.v1.routes.extract import router as extract_router
 
 app = FastAPI(
